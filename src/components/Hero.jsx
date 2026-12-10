@@ -20,9 +20,8 @@ export default function Hero() {
             </div>
 
             <h1 className="reveal mt-7 font-display text-fluid-hero font-semibold text-cream">
-              The Lost
-              <br />
-              <span className="text-gradient-gold bg-[length:200%_auto] animate-sheen">Pattern</span>
+              <span className="block">The Lost</span>{' '}
+              <span className="block bg-[length:200%_auto] text-gradient-gold animate-sheen">Pattern</span>
             </h1>
 
             <p className="reveal mt-5 max-w-xl font-mono text-[0.7rem] uppercase tracking-[0.28em] text-stone-light">

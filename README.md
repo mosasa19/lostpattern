@@ -9,15 +9,12 @@ Divine Alignment** by Thato Sempe. Built with React, Vite, and Tailwind CSS.
 
 ```
 lost-pattern/
-├── index.html                  ← page <head>, SEO + Open Graph tags
+├── index.html                  ← page <head>, SEO + Open Graph + Book schema
 ├── public/
-│   ├── favicon.png             ← generated from the book cover
+│   ├── favicon.svg             ← gold "LP" monogram
 │   └── og-cover.jpg            ← social-share preview image
 ├── src/
-│   ├── assets/
-│   │   ├── book-cover-front.png       ← cropped front cover (used site-wide)
-│   │   └── book-cover-full-spread.png ← original uploaded cover file
-│   ├── components/             ← one file per section (Hero, OrderForm, etc.)
+│   ├── components/             ← one file per section (Hero, Order, etc.)
 │   ├── config/
 │   │   ├── siteConfig.js       ← ⭐ THE ONLY FILE YOU NEED TO EDIT ⭐
 │   │   └── helpers.js          ← price formatting + WhatsApp link builders
@@ -71,11 +68,10 @@ Drop a photo into `public/` (e.g. `public/author-photo.jpg`) and set
 shows a tasteful placeholder with the author's initials.
 
 ### Book cover
-The uploaded cover has already been cropped and placed at
-`src/assets/book-cover-front.png`, and is used in the Hero, Book Showcase,
-and Order sections automatically. To swap it for a different file, replace
-that image (keep the same filename) or update the `import bookCover from
-'../assets/book-cover-front.png'` line in `Hero.jsx` and `BookShowcase.jsx`.
+The cover shown in the Hero is drawn in CSS and SVG in
+`src/components/BookCover.jsx` (title, author and the gold pattern), so no
+image file is required. To use the real cover artwork, replace the markup in
+that component with an `<img>` pointing at a file in `public/`.
 
 ---
 
@@ -158,7 +154,7 @@ will **not** pretend to succeed.
 
 **Alternatives:** If you'd prefer Formspree, Resend, or Netlify Forms
 instead of EmailJS, the form submission logic lives in
-`src/components/OrderForm.jsx` inside the `handleSubmit` function — swap the
+`src/components/Order.jsx` inside the `handleSubmit` function — swap the
 `emailjs.send(...)` call for the equivalent call of your chosen service.
 
 ---
@@ -195,7 +191,7 @@ static file host (GitHub Pages, Cloudflare Pages, S3, etc.).
 - [ ] Test the WhatsApp buttons on an actual mobile phone
 - [ ] Test the "Copy Banking Details" button
 - [ ] Check the site on a real phone for layout and tap-target sizing
-- [ ] Update `og-cover.jpg` / `favicon.png` in `public/` if you change the cover
+- [ ] Update `og-cover.jpg` / `favicon.svg` in `public/` if you change the cover
 - [ ] Update the canonical URL and Open Graph URL in `index.html` once you
       have a real domain
 
